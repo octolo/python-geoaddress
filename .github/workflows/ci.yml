@@ -42,7 +42,7 @@ jobs:
       matrix:
         package_name: ["geoaddress", "django-geoaddress"]
         python_version: ["3.10", "3.11", "3.12"]
-        django_version: ["", "5.0.*", "5.1.*", "5.2.*"]
+        django_version: ["", "5.0.*", "5.1.*", "5.2.*", "6.0.*", "6.1.*"]
         exclude:
           - package_name: geoaddress
             django_version: "5.0.*"
@@ -50,8 +50,25 @@ jobs:
             django_version: "5.1.*"
           - package_name: geoaddress
             django_version: "5.2.*"
+          - package_name: geoaddress
+            django_version: "6.0.*"
+          - package_name: geoaddress
+            django_version: "6.1.*"
           - package_name: django-geoaddress
             django_version: ""
+          # Django 6 requires Python 3.12+.
+          - package_name: django-geoaddress
+            python_version: "3.10"
+            django_version: "6.0.*"
+          - package_name: django-geoaddress
+            python_version: "3.10"
+            django_version: "6.1.*"
+          - package_name: django-geoaddress
+            python_version: "3.11"
+            django_version: "6.0.*"
+          - package_name: django-geoaddress
+            python_version: "3.11"
+            django_version: "6.1.*"
         include:
           - package_name: geoaddress
             working_directory: python-geoaddress

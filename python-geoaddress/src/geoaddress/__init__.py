@@ -1,6 +1,6 @@
 """lib example - Example Python library with src/ structure."""
 
-__version__ = '1.2.0'
+__version__ = '1.2.1'
 
 
 GEOADDRESS_FIELDS_ESSENTIALS = {
